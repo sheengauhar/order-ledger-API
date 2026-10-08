@@ -206,6 +206,10 @@ def answer_question(question, orders, rates):
             for order in filtered
             if order["status"] == query["status"]
         ]
+            
+        if "customer" in question.lower():
+            return len(set(order["customer"] for order in filtered))
+
         return len(filtered)
     
     if query["metric"] is None:
