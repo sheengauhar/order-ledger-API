@@ -161,17 +161,37 @@ def find_group_by(question):
     return None
 
 def find_best_group(question, orders, rates):
+    query = parse_question(question)
+
     comparison = find_comparison(question)
     group_by = find_group_by(question)
-    metric = find_metric(question)
+    metric = query["metric"]
 
     if not comparison or not group_by or not metric:
         return None
 
+    filtered = filter_orders(
+        orders,
+        region=query["region"],
+        product=query["product"],
+        customer=query["customer"],
+        start_date=query["start_date"],
+        end_date=query["end_date"],
+    )
+
+    if query["status"]:
+        filtered = [
+            order
+            for order in filtered
+            if order["status"] == query["status"]
+        ]
+
     if metric == "revenue":
-        totals = group_revenue_by(orders, rates, group_by)
+        totals = group_revenue_by(filtered, rates, group_by)
+
     elif metric == "refunds":
-        totals = group_refunds_by(orders, rates, group_by)
+        totals = group_refunds_by(filtered, rates, group_by)
+
     else:
         return None
 
@@ -182,7 +202,6 @@ def find_best_group(question, orders, rates):
         return max(totals, key=totals.get)
 
     return min(totals, key=totals.get)
-
 def answer_question(question, orders, rates):
     query = parse_question(question)
 
@@ -233,11 +252,15 @@ def answer_question(question, orders, rates):
 
         question_lower = question.lower()
 
-        if (
-            "distinct customer" in question_lower
-            or "different" in question_lower
-            or "unique" in question_lower
-        )  and "customer" in question_lower:
+        is_distinct_customer_count = (
+            "customer" in question_lower
+            and any(
+                word in question_lower
+                for word in ["distinct", "different", "unique"]
+            )
+        )
+        
+        if is_distinct_customer_count:
             return len(set(order["customer"] for order in filtered))
 
         return len(filtered)
