@@ -187,8 +187,32 @@ def answer_question(question, orders, rates):
     query = parse_question(question)
 
     comparison_answer = find_best_group(question, orders, rates)
+
     if comparison_answer is not None:
         return comparison_answer
+
+    if query["metric"] == "average":
+        filtered = filter_orders(
+            orders,
+            region=query["region"],
+            product=query["product"],
+            customer=query["customer"],
+            start_date=query["start_date"],
+            end_date=query["end_date"],
+        )
+
+        # Average paid order value
+        paid_orders = [
+            order for order in filtered
+            if order["status"] == "paid"
+        ]
+
+        if not paid_orders:
+            return 0
+
+        revenue = calculate_revenue(paid_orders, rates)
+
+        return round(revenue / len(paid_orders), 2)
 
     if query["metric"] == "count":
         filtered = filter_orders(
@@ -202,16 +226,18 @@ def answer_question(question, orders, rates):
 
         if query["status"]:
             filtered = [
-            order
-            for order in filtered
-            if order["status"] == query["status"]
-        ]
-            
-        if "customer" in question.lower():
+                order
+                for order in filtered
+                if order["status"] == query["status"]
+            ]
+
+        question_lower = question.lower()
+
+        if "distinct customer" in question_lower:
             return len(set(order["customer"] for order in filtered))
 
         return len(filtered)
-    
+
     if query["metric"] is None:
         raise ValueError("Could not determine what the question is asking")
 
@@ -245,6 +271,14 @@ def find_customer(question):
 
 def find_metric(question):
     question_lower = question.lower()
+    if any(phrase in question_lower for phrase in [
+        "average",
+        "avg",
+        "mean",
+    ]):
+        return "average"
+
+    
     if any(phrase in question_lower for phrase in [
         "how many",
         "number of",
