@@ -299,6 +299,7 @@ def find_metric(question):
         "sales",
         "sold",
         "made",
+        "earn",
         "earned",
         "generate",
         "generated",
