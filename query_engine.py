@@ -233,7 +233,11 @@ def answer_question(question, orders, rates):
 
         question_lower = question.lower()
 
-        if "distinct customer" in question_lower:
+        if (
+            "distinct customer" in question_lower
+            or "different" in question_lower
+            or "unique" in question_lower
+        )  and "customer" in question_lower:
             return len(set(order["customer"] for order in filtered))
 
         return len(filtered)
