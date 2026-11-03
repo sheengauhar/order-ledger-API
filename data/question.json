@@ -1,13 +1,9 @@
 {
   "service": "Acme Appliances order ledger",
-  "links": {
-    "orders": "https://exam.sanand.workers.dev/questionData?email=24f2006930%40ds.study.iitm.ac.in&quizSign=NxosRDnxXOIt9e3LxoWELkO2CvD%2F4ZBT3s%2BbR1d7WhoSmSMP47U5gzV%2BuOEDdQ%2By2WLPOwStdEjQaoQqfQNaWZPxM8qpBUUh1DowxM%2BzvLdkE3x1aKZhRjpfxDhB%2BdlC95Mf8Xa0oCCiWCI0lw0FfbuUyOKfMNAfuVWq172cXRI0VUdndW1yXfJOvUv%2BTTd7TJ1ux9XBUHGx7Mn6hmZCgaDcRNimFY0%2FW3h9Ne0Y9Rs7gcPiNFAGIwYdgroLCU0ixtsVMcflqihKV2b4ovCo%2B4qVBjLdkkBITe4KxK3yOBtw3QI7JJRR255zcUpYMIpZ9gUebq5Hj2i1rGhIKAF3xA%3D%3D&questionId=q-ledger-agent-server&path=%2Forders&page=1",
-    "rates": "https://exam.sanand.workers.dev/questionData?email=24f2006930%40ds.study.iitm.ac.in&quizSign=NxosRDnxXOIt9e3LxoWELkO2CvD%2F4ZBT3s%2BbR1d7WhoSmSMP47U5gzV%2BuOEDdQ%2By2WLPOwStdEjQaoQqfQNaWZPxM8qpBUUh1DowxM%2BzvLdkE3x1aKZhRjpfxDhB%2BdlC95Mf8Xa0oCCiWCI0lw0FfbuUyOKfMNAfuVWq172cXRI0VUdndW1yXfJOvUv%2BTTd7TJ1ux9XBUHGx7Mn6hmZCgaDcRNimFY0%2FW3h9Ne0Y9Rs7gcPiNFAGIwYdgroLCU0ixtsVMcflqihKV2b4ovCo%2B4qVBjLdkkBITe4KxK3yOBtw3QI7JJRR255zcUpYMIpZ9gUebq5Hj2i1rGhIKAF3xA%3D%3D&questionId=q-ledger-agent-server&path=%2Frates",
-    "export": "https://exam.sanand.workers.dev/questionData?email=24f2006930%40ds.study.iitm.ac.in&quizSign=NxosRDnxXOIt9e3LxoWELkO2CvD%2F4ZBT3s%2BbR1d7WhoSmSMP47U5gzV%2BuOEDdQ%2By2WLPOwStdEjQaoQqfQNaWZPxM8qpBUUh1DowxM%2BzvLdkE3x1aKZhRjpfxDhB%2BdlC95Mf8Xa0oCCiWCI0lw0FfbuUyOKfMNAfuVWq172cXRI0VUdndW1yXfJOvUv%2BTTd7TJ1ux9XBUHGx7Mn6hmZCgaDcRNimFY0%2FW3h9Ne0Y9Rs7gcPiNFAGIwYdgroLCU0ixtsVMcflqihKV2b4ovCo%2B4qVBjLdkkBITe4KxK3yOBtw3QI7JJRR255zcUpYMIpZ9gUebq5Hj2i1rGhIKAF3xA%3D%3D&questionId=q-ledger-agent-server&path=%2Fexport"
-  },
   "notes": [
     "Business dates use the Asia/Kolkata timezone.",
-    "An order id can appear more than once; the row with the latest updated_at is current.",
-    "Only orders with status 'paid' count as revenue."
+    "An order ID can appear more than once; the row with the latest updated_at is current.",
+    "Only orders with status 'paid' count as revenue.",
+    "Revenue calculations use USD as the base currency."
   ]
 }
